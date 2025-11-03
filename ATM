@@ -1,0 +1,42 @@
+class atm:
+    def __init__(self,account_holder,balance,pin):
+        self.account_holder = account_holder
+        self.balance = balance
+        self.pin = str(pin)
+    def authentication(self):
+        entered_pin = input("enter your pin: ")
+        if entered_pin == self.pin:
+            print("authentication successful")
+            return True
+
+        else:
+            print("authentication failed")
+            return False
+
+    def deposit(self,amount):
+        if self.authentication():
+            if amount > 0:
+                self.balance += amount
+                print("deposited{amount}, new balance: {balance}".format(amount=amount, balance=self.balance))
+            else:
+                print("deposit failed")
+
+    def withdraw(self,amount):
+        if self.authentication():
+            if amount > self.balance:
+                print("insufficient balance")
+            else:
+                self.balance -= amount
+                print("withdrew{amount}, new balance: {balance}".format(amount=amount, balance=self.balance))
+
+    def display_balance(self):
+        if self.authentication():
+
+            print("current balance:",self.balance)
+
+a=atm("Najeela",1000,1234)
+a.authentication()
+a.display_balance()
+a.deposit(1000)
+a.withdraw(200)
+a.display_balance()
